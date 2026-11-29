@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
 
-# Make sure keybase is installed so we can pull these secrets
-# if brew cask ls --versions keybase > /dev/null; then
-if keybase version > /dev/null; then
-  # Login and pull all secrets to local machine
-  keybase login
-
+if [ -f ~/.ssh/id_rsa ]; then
   # Set my ~/.ssh/id_rsa as my private key to the SSH Agent
   ssh-add --apple-use-keychain  ~/.ssh/id_rsa
 
@@ -14,5 +9,5 @@ if keybase version > /dev/null; then
 
   log.success "ssh configured!"
 else
-  log.fail "😭 ssh was not configured!"
+  log.fail "😭 ssh was not configured! ~/.ssh/id_rsa not found"
 fi
