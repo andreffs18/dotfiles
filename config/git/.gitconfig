@@ -6,6 +6,8 @@
 	user = andreffs18
 [push]
 	default = simple
+[fetch]
+	prune = true
 [core]
 	excludesfile = ~/.gitignore_global
 [diff]
@@ -36,3 +38,5 @@
 	gpgsign = false # true
 [gpg]
 	program = /usr/local/bin/gpg
+[branch]
+	sort = -committerdate

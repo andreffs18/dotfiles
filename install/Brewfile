@@ -55,3 +55,5 @@ brew "gh"
 brew "uv"
 # Rust toolchain (cargo). Used to install bws, the Bitwarden Secrets Manager CLI
 brew "rust"
+# Utility to ping multiple hosts/ips and display plot
+brew "gping"
