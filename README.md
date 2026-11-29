@@ -66,7 +66,6 @@ Lastly, on the **Terminal > Preferences > General** Tab, check if the **"Shells 
 - `kubectl` utils like: [kube-ps1](https://github.com/jonmosco/kube-ps1) prompt and [kubectx](https://github.com/ahmetb/kubectx) to quickly switch between contexts.
 - Random emoji "Hello screen" animation.
 - Util to open random Feedly "Saved for later" article 🤓
-- Manage personal secrets using [Keybase](https://keybase.io/docs/command_line) command line tools
 
 ### Future
 - Add dotfiles as brew tap so we can install from [```"$ brew install andreffs18-dotfiles"```](https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap).
@@ -92,7 +91,6 @@ If you want to have your own dotfiles and feel that this is a good example to st
 │   │   ├── brew                #  Configure homebrew environment variables
 │   │   ├── dockutil            #  Setup mac dock layout (which apps should appear on the dock)
 │   │   ├── exercism            #  Setup exercism token and clone personal repo to ~/.projects folder
-│   │   ├── keybase             #  Configure keybase and copy ~/.secrets dotfile to local machine
 │   │   ├── oh-my-zsh           #  Define zsh and setup plugins for Oh-My-Zsh frame
 │   │   ├── pure-prompt         #  Pure prompt theme for zsh
 │   │   └── ssh                 #  Configure ssh agent

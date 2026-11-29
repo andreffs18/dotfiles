@@ -96,10 +96,6 @@ if prompt_user "Install Pure prompt theme?"; then
   fi
 fi
 
-if prompt_user "Configure Keybase?"; then
-    source $DIRECTORY/config/apps/keybase.sh
-fi
-
 if prompt_user "Configure SSH settings?"; then
     source $DIRECTORY/config/apps/ssh.sh
 fi

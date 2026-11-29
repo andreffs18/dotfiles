@@ -42,6 +42,5 @@ cask "keycastr"
 
 # Password and Key managers
 cask "bitwarden"
-cask "keybase"
 cask "gpg-suite"
 cask "sdm" # StrongDM. Way to authenticate to use Unbabel environments/databases
