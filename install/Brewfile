@@ -53,3 +53,5 @@ brew "topgrade"
 brew "gh"
 # Fast Python package/project manager; runs scripts with inline dependencies
 brew "uv"
+# Rust toolchain (cargo). Used to install bws, the Bitwarden Secrets Manager CLI
+brew "rust"
