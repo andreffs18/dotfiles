@@ -50,11 +50,12 @@ function sfl(){
 	uv run --script $HOME/.dotfiles/bin/feedly_read_later.py $@
 }
 
-# Refresh FEEDLY_TOKEN by reading feedly.session (feedlyToken) from Chrome localStorage.
+# Refresh FEEDLY_TOKEN by reading feedly.session (feedlyToken) from Chrome localStorage,
+# save it to Bitwarden Secrets Manager and then pull it into ~/.secrets.
 # Requires: uv (dependencies are declared inline in the script)
 # eg: $ update_feedly_token
 function update_feedly_token(){
-  uv run --script $HOME/.dotfiles/bin/refresh_feedly_token.py
+  uv run --script $HOME/.dotfiles/bin/refresh_feedly_token.py && update_secrets
 }
 
 # Function to decode jwt tokens. Works like this:
@@ -90,6 +91,48 @@ function sortjson(){
     jq --sort-keys . "$f" > "$f.tmp" && mv "$f.tmp" "$f" \
       || { echo "skipped: $f" >&2; rm -f "$f.tmp"; }
   done
+}
+
+# Refresh ~/.secrets with every secret the Bitwarden machine account can read.
+# Needs a token: pass it as argument, or have BWS_ACCESS_TOKEN in the environment or in ~/.secrets.
+# $ update_secrets
+function update_secrets() {
+  [ -f ~/.secrets ] && source ~/.secrets
+  local token="${1:-$BWS_ACCESS_TOKEN}"
+  if [ -z "$token" ]; then
+    echo "❌ No BWS_ACCESS_TOKEN found"
+    return 1
+  fi
+
+  echo "🔄 Pulling secrets from Bitwarden..."
+  local secrets
+  secrets=$(BWS_ACCESS_TOKEN="$token" bws secret list) || return 1
+
+  # Only keys that are valid shell variable names can be exported
+  local valid_name='^[A-Za-z_][A-Za-z0-9_]*$'
+
+  # Build the new file aside, so a failure never wipes the current ~/.secrets
+  local new_file
+  new_file=$(mktemp)
+  # Each secret becomes its note as a comment (if any) plus the export. jq -r adds the empty line between them.
+  local to_exports='
+    .[]
+    | select(.key | test($re))
+    | (if (.note // "") != "" then "# " + (.note | gsub("\n"; "\n# ")) + "\n" else "" end)
+      + "export \(.key)=\(.value | @sh)\n"
+  '
+  jq -r --arg re "$valid_name" "$to_exports" <<< "$secrets" > "$new_file"
+  printf '# Bitwarden machine account token, entered by hand\nexport BWS_ACCESS_TOKEN=%q\n' "$token" >> "$new_file"
+  mv "$new_file" ~/.secrets
+  echo "✅ ~/.secrets refreshed"
+  echo "🔄 Run \`resource\` or open a new terminal tab to use it."
+
+  local skipped
+  skipped=$(jq -r --arg re "$valid_name" '.[] | select(.key | test($re) | not) | .key' <<< "$secrets")
+  if [ -n "$skipped" ]; then
+    echo "⚠️  Skipped secrets with invalid names (use letters, digits and _), rename them in Bitwarden:"
+    echo "$skipped"
+  fi
 }
 
 # Update local version of my dotfiles by pulling them from github and sources /apps folder

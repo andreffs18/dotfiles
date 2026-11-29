@@ -96,6 +96,10 @@ if prompt_user "Install Pure prompt theme?"; then
   fi
 fi
 
+if prompt_user "Pull secrets from Bitwarden Secrets Manager?"; then
+    source $DIRECTORY/config/apps/bitwarden.sh
+fi
+
 if prompt_user "Configure SSH settings?"; then
     source $DIRECTORY/config/apps/ssh.sh
 fi
