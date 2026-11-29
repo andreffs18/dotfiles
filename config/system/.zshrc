@@ -1,5 +1,14 @@
 # If you come from bash you might have to change your $PATH.
 export PATH=$HOME/bin:/usr/local/bin:$PATH
+# Homebrew environment. /usr/local (Intel brew) is listed first on purpose: this Mac has both brews
+# and the Intel one is still the one in use. Swap the order once everything moved to /opt/homebrew.
+for brew_prefix in /usr/local /opt/homebrew; do
+  if [ -x "$brew_prefix/bin/brew" ]; then
+    eval "$("$brew_prefix/bin/brew" shellenv)"
+    break
+  fi
+done
+unset brew_prefix
 # Path to your oh-my-zsh installation.
 export ZSH=/Users/$USER/.oh-my-zsh
 

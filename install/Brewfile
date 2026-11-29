@@ -14,6 +14,8 @@ brew "wget"
 # There has been an delay with pushing the latest version of dockutil
 # In case this fails, follow this https://github.com/kcrawford/dockutil/issues/127#issuecomment-1085973552
 brew "dockutil"
+# Pure prompt for zsh (https://github.com/sindresorhus/pure); its config lives in config/system/.zshrc
+brew "pure"
 # Install ZShell (https://sourabhbajaj.com/mac-setup/iTerm/zsh.html)
 brew "zsh"
 # Install node

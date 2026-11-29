@@ -83,19 +83,6 @@ if prompt_user "Install and configure Oh My Zsh?"; then
     source $DIRECTORY/config/apps/oh-my-zsh.sh
 fi
 
-if prompt_user "Configure Homebrew settings?"; then
-    source $DIRECTORY/config/apps/brew.sh
-fi
-
-if prompt_user "Install Pure prompt theme?"; then
-  if ! command -v prompt >/dev/null 2>&1; then
-    # `prompt` command not available → run your Pure prompt setup
-    source "$DIRECTORY/config/apps/pure-prompt.sh"
-  else
-    log.info "Pure prompt already available, skipping installation."
-  fi
-fi
-
 if prompt_user "Pull secrets from Bitwarden Secrets Manager?"; then
     source $DIRECTORY/config/apps/bitwarden.sh
 fi

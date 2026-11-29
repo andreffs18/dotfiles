@@ -17,8 +17,7 @@ if [ -z "$BWS_ACCESS_TOKEN" ]; then
 fi
 
 if update_secrets "$BWS_ACCESS_TOKEN"; then
-  # Source ~/.secrets from zshrc (only once)
-  grep -q "source ~/.secrets" ~/.zshrc || printf '\n# Source My Secrets\nsource ~/.secrets\n' >> ~/.zshrc
+  # ~/.secrets is sourced from config/system/.zshrc
   log.success "Bitwarden secrets configured!"
 else
   log.fail "😭 Bitwarden secrets were not configured!"

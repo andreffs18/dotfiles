@@ -90,11 +90,9 @@ If you want to have your own dotfiles and feel that this is a good example to st
 ├── config
 │   ├── apps                    # Setup and configure installed apps
 │   │   ├── bitwarden           #  Install bws, ask for the machine token and pull secrets into ~/.secrets
-│   │   ├── brew                #  Configure homebrew environment variables
 │   │   ├── dockutil            #  Setup mac dock layout (which apps should appear on the dock)
 │   │   ├── exercism            #  Setup exercism token and clone personal repo to ~/.projects folder
 │   │   ├── oh-my-zsh           #  Define zsh and setup plugins for Oh-My-Zsh frame
-│   │   ├── pure-prompt         #  Pure prompt theme for zsh
 │   │   └── ssh                 #  Configure ssh agent
 │   ├── git                     # My personal git configuration
 │   │   ├── .gitconfig
