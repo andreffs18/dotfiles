@@ -101,11 +101,11 @@ export NVM_DIR="$HOME/.nvm"
 [[ -f ~/.hushlogin ]] || touch ~/.hushlogin
 
 #################### Custom user settings ####################
-source ~/.unbabelconfigs/utils.sh
 # Source My Secrets
 source ~/.secrets
 
 # Welcome message
 olhaaqui
 
-sfl
+# Load random article from Feedly "Saved for Later" tag
+sfl 1
