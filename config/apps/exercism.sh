@@ -18,9 +18,9 @@ if brew ls --versions exercism > /dev/null; then
     mkdir -p $DIRECTORY
     git clone git@github.com:andreffs18/Exercism.git $EXERCISM_DIR
   else
-    pushd $EXERCISM_DIR
+    pushd $EXERCISM_DIR || return
     git pull origin master
-    popd
+    popd || return
   fi
   log.success "Exercism configured!"
 else

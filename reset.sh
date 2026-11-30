@@ -20,6 +20,7 @@ rm ~/.gitignore_global
 rm ~/.gitconfig
 # Remove all config symlinks
 rm ~/.config/flake8
+rm ~/.config/topgrade.toml
 echo "🗑  Removed symlinks"
 
 # Remove oh-my-zsh framework

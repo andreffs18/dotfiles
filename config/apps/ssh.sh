@@ -33,7 +33,7 @@ if ! grep -qs "IdentityAgent $SSH_AUTH_SOCK" "$SSH_CONFIG"; then
   for target in "${SSH_TARGETS[@]}"; do
     hosts="$hosts ${target#*@}"
   done
-  mkdir -p -m 700 ~/.ssh
+  mkdir -p ~/.ssh && chmod 700 ~/.ssh
   printf '\n# Use the Bitwarden SSH agent for these hosts (added by dotfiles ssh.sh)\nHost%s\n  IdentityAgent %s\n' "$hosts" "$SSH_AUTH_SOCK" >> "$SSH_CONFIG"
   chmod 600 "$SSH_CONFIG"
   log.info "Added Bitwarden IdentityAgent block to $SSH_CONFIG"

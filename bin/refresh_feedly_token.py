@@ -20,7 +20,6 @@ import tempfile
 import requests
 from dfindexeddb.leveldb.record import FolderReader
 
-
 FEEDLY_API = "https://cloud.feedly.com/v3"
 SECRET_KEY = "FEEDLY_TOKEN"
 CHROME_LS = os.path.expanduser(

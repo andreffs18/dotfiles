@@ -31,17 +31,17 @@ fi
 if [ -d "$DIRECTORY" ]; then
   if prompt_user "Directory exists. Pull latest changes from repository?"; then
     echo "🌀 Pulling from repository..."
-    pushd "$DIRECTORY" > /dev/null
+    pushd "$DIRECTORY" > /dev/null || exit 1
     git pull
-    popd > /dev/null
+    popd > /dev/null || exit 1
   fi
 else
   if prompt_user "Directory does not exist. Clone dotfiles repository?"; then
     echo "✨ Creating directory and cloning repository..."
     mkdir "$DIRECTORY"
-    pushd "$DIRECTORY" > /dev/null
+    pushd "$DIRECTORY" > /dev/null || exit 1
     git clone $REPOSITORY .
-    popd > /dev/null
+    popd > /dev/null || exit 1
   else
     echo "❌ Cannot continue without dotfiles repository. Exiting."
     exit 1
@@ -73,8 +73,8 @@ if prompt_user "Apply MacOS system settings and preferences?"; then
     source $DIRECTORY/config/mac/osx
 fi
 
-# Install brew and all apps on Brewfile, Caskfile and Masfile
-if prompt_user "Install Homebrew and all apps (Brewfile, Caskfile, Masfile)?"; then
+# Install brew and everything listed in the Brewfile
+if prompt_user "Install Homebrew and all apps from the Brewfile?"; then
     source $DIRECTORY/install/apps
 fi
 
@@ -97,6 +97,10 @@ fi
 
 if prompt_user "Link Claude Code skills and settings?"; then
     source $DIRECTORY/config/apps/claude.sh
+fi
+
+if prompt_user "Link topgrade config?"; then
+    source $DIRECTORY/config/apps/topgrade.sh
 fi
 
 if prompt_user "Configure Dock utilities?"; then
