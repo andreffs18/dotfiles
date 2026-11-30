@@ -118,3 +118,6 @@ olhaaqui
 
 # Load random article from Feedly "Saved for Later" tag
 sfl 1
+
+# Every X days, offer to run `update` using `topgrade``
+update --if-due

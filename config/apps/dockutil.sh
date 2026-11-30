@@ -12,7 +12,7 @@ dockutil --no-restart --add "/Applications/PyCharm.app"
 dockutil --no-restart --add "/Applications/Spotify.app"
 
 # We just don't put it in the last command to apply all changes.
-dockutil --add "~/Downloads" --view fan
+dockutil --add "$HOME/Downloads" --view fan
 
 # Another alternative would be to just kill the Dock itself after all changes were made
 # killall Dock

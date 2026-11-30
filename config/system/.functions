@@ -135,6 +135,83 @@ function update_secrets() {
   fi
 }
 
+# Show disk usage of the given folder (default: current folder) one level deep, biggest last
+# eg: $ space ~/Downloads
+function space(){
+  du -hd 1 "${1:-.}" | sort -h
+}
+
+# Delete local branches that are already in the default branch. Also catches squash-merged branches
+# (`git cherry` lists commits whose changes are not in the base; none left means it was applied).
+# Shows the list and asks before deleting. Never touches the default branch, the current branch,
+# develop or release*. A just-created branch with no commits yet counts as merged too.
+# eg: $ gitrmerged
+function gitrmerged(){
+  local default current base branch answer
+  local -a merged
+  git rev-parse --git-dir > /dev/null 2>&1 || { echo "Not a git repository" >&2; return 1; }
+  git fetch --prune --quiet 2> /dev/null
+
+  default=$(git symbolic-ref --short refs/remotes/origin/HEAD 2> /dev/null)
+  default=${default#origin/}
+  [[ -n $default ]] || default=$(git branch --list main master --format='%(refname:short)' | head -n 1)
+  [[ -n $default ]] || { echo "Could not detect the default branch" >&2; return 1; }
+  # Compare against the remote branch when there is one: local default may be behind
+  base=$default
+  git rev-parse --verify --quiet "origin/$default" > /dev/null && base="origin/$default"
+  current=$(git rev-parse --abbrev-ref HEAD)
+
+  for branch in $(git for-each-ref --format='%(refname:short)' refs/heads); do
+    [[ $branch == $default || $branch == $current || $branch == develop || $branch == release* ]] && continue
+    [[ -z $(git cherry "$base" "$branch" | grep '^+') ]] && merged+=("$branch")
+  done
+
+  if (( ${#merged[@]} == 0 )); then
+    echo "No merged branches to delete (compared against $base)"
+    return 0
+  fi
+  echo "Branches already in $base:"
+  printf '  %s\n' "${merged[@]}"
+  read "answer?Delete these ${#merged[@]} local branches? [y/N] "
+  [[ $answer == [yY]* ]] && git branch -D "${merged[@]}"
+}
+
+# Update everything in one go: macOS, Homebrew, npm, pip, gems, oh-my-zsh, etc. (https://github.com/topgrade-rs/topgrade)
+# Remembers when it ran (even if a step failed), so `update --if-due` knows when the next one is due.
+# eg: $ update
+#
+# With --if-due it only asks to update when DOTFILES_UPDATE_DAYS (default 7) days have passed since the
+# last run, like oh-my-zsh does for itself. That is what .zshrc calls on every new terminal. It does
+# nothing when there is no terminal to ask on, and answering anything but "y" snoozes it for one day.
+# eg: $ update --if-due
+function update(){
+  if [[ $1 == --if-due ]]; then
+    [[ -t 0 && -t 1 ]] || return 0
+    zmodload zsh/datetime
+    local days=${DOTFILES_UPDATE_DAYS:-10}
+    local last=0 answer since
+    [[ -f ~/.cache/dotfiles/last-update ]] && last=$(<~/.cache/dotfiles/last-update)
+    [[ $last == <-> ]] || last=0
+    (( EPOCHSECONDS - last >= days * 86400 )) || return 0
+
+    if (( last == 0 )); then since="You haven't run"; else since="It has been $(( (EPOCHSECONDS - last) / 86400 )) days since the last"; fi
+    read -k 1 "answer?🔄 $since \`update\`. Run it now? [y/N] "
+    echo
+    if [[ $answer == [yY] ]]; then
+      update
+    else
+      mkdir -p ~/.cache/dotfiles && echo $(( EPOCHSECONDS - (days - 1) * 86400 )) > ~/.cache/dotfiles/last-update
+    fi
+    return 0
+  fi
+
+  topgrade "$@"
+  local exit_code=$?
+  # A dry run changes nothing, so it must not reset the timer
+  (( ${@[(Ie)--dry-run]} )) || { mkdir -p ~/.cache/dotfiles && date +%s > ~/.cache/dotfiles/last-update; }
+  return $exit_code
+}
+
 # Update local version of my dotfiles by pulling them from github and sources /apps folder
 function update_dotfiles(){
   pushd ~/.dotfiles
