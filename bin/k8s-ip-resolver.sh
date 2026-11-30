@@ -3,7 +3,8 @@
 set -euo pipefail
 
 # Configuration
-readonly SCRIPT_NAME="$(basename "$0")"
+SCRIPT_NAME="$(basename "$0")"
+readonly SCRIPT_NAME
 
 # Color codes for output
 readonly RED='\033[0;31m'
