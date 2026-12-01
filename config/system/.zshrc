@@ -49,10 +49,10 @@ export ZSH=/Users/$USER/.oh-my-zsh
 # much, much faster.
 # DISABLE_UNTRACKED_FILES_DIRTY="true"
 
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# The optional three formats: "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-HIST_STAMPS="yyyy-mm-dd"
+# Timestamp shown in the `history` output. Any strftime format works here (oh-my-zsh passes it to `fc -t`).
+# bash reads the same format from HISTTIMEFORMAT (exported so bash started from zsh inherits it).
+HIST_STAMPS="%Y-%m-%d %H:%M:%S"
+export HISTTIMEFORMAT="$HIST_STAMPS "
 
 # Which plugins would you like to load? (plugins can be found in ~/.oh-my-zsh/plugins/*)
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
@@ -112,9 +112,11 @@ export NVM_DIR="$HOME/.nvm"
 #################### Custom user settings ####################
 # Source My Secrets
 source ~/.secrets
+# Must come after ~/.secrets / the Unbabel configs, which define the POETRY_* variable it copies
+export GITLAB_USER_TOKEN=$POETRY_HTTP_BASIC_GITLAB_PASSWORD
 
 # Welcome message
 olhaaqui
 
-# Load random article from Feedly "Saved for Later" tag
-sfl 1
+# Load random article from Feedly "Saved for Later" tag (in the background so the shell starts right away)
+sfl 1 &!

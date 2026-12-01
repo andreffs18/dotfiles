@@ -155,4 +155,11 @@ function makemehappy() {
   echo "Disk usage after:" && docker system df
 }
 
+# netwatch: two cmux panes -- left: ICMP ping graph (router/cloudflare/google), right: TCP:443 graph
+# Requires: cmux, gping
+function netwatch() {
+  cmux new-split right --command 'gping --tcp --tcp-port 443 -n 0.5 -b 300 -0 --color "cyan,magenta" google.com cloudflare.com' >/dev/null
+  gping -n 0.5 -b 300 -0 --color "yellow,cyan,magenta" router cloudflare google
+}
+
 log.success ".functions loaded with success!"
