@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Symlink own Claude Code skills, settings and statusline script from the dotfiles into ~/.claude,
+# Symlink own Claude Code global instructions (CLAUDE.md), skills, settings and statusline script from the dotfiles into ~/.claude,
 # then install third-party skills listed in skills.txt
 # Existing real files/dirs are moved to <name>.bak so nothing is lost.
 CLAUDE_SRC=$DIRECTORY/config/claude
@@ -18,6 +18,7 @@ for skill in "$CLAUDE_SRC"/skills/*/; do
   link "${skill%/}" ~/.claude/skills/"$(basename "$skill")"
 done
 
+link "$CLAUDE_SRC/CLAUDE.md" ~/.claude/CLAUDE.md
 link "$CLAUDE_SRC/settings.json" ~/.claude/settings.json
 link "$CLAUDE_SRC/statusline.sh" ~/.claude/statusline.sh
 
