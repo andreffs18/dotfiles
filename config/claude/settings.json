@@ -1,12 +1,19 @@
 {
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": false
+  },
   "model": "sonnet",
+  "advisorModel": "opus",
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh"
   },
+  "hooks": {},
   "enabledPlugins": {
+    "postman@claude-plugins-official": true,
     "pr-review-toolkit@claude-plugins-official": true,
     "miro@claude-plugins-official": true
   },
-  "skipWorkflowUsageWarning": true
+  "skipDangerousModePermissionPrompt": false,
+  "switchModelsOnFlag": false
 }
