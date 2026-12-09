@@ -118,5 +118,8 @@ export GITLAB_USER_TOKEN=$POETRY_HTTP_BASIC_GITLAB_PASSWORD
 # Welcome message
 olhaaqui
 
-# Load random article from Feedly "Saved for Later" tag (in the background so the shell starts right away)
-sfl 1 &!
+# Load random article from Feedly "Saved for Later" tag
+sfl 1
+
+# Every X days, offer to run `update` using `topgrade``
+update --if-due

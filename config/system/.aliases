@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# `ls` colour flag for macOS (the aliases below use it)
+colorflag="-G"
+
 # Easier navigation: .., ..., .... and ~
 alias ..="cd .."
 alias ...="cd ../.."
@@ -25,16 +28,12 @@ alias localip="ipconfig getifaddr en0"
 
 # Print each PATH entry on a separate line
 alias path='echo -e ${PATH//:/\\n}'
-# Show disk space
-alias space="sudo du -hd 1 $1"
 # Reload every dotfile
 alias resource='echo "Re-loading ~/.zshrc"; source ~/.zshrc; log.success "Re-loaded 👍!";'
 # Lock the screen (when going AFK)
 # Outdated: alias afk="/System/Library/CoreServices/Menu\ Extras/User.menu/Contents/Resources/CGSession -suspend"
 # Source: https://apple.stackexchange.com/questions/406616/replacement-for-cgsession-suspend
 alias afk="pmset sleepnow"
-# Recursively delete `.DS_Store` files
-alias delds="find . -type f -name '*.DS_Store' -ls -delete"
 # Empty the Trash on all mounted volumes and the main HDD.
 # Also, clear Apple’s System Logs to improve shell startup speed.
 # Finally, clear download history from quarantine. https://mths.be/bum
@@ -43,21 +42,18 @@ alias emptytrash="sudo rm -rfv /Volumes/*/.Trashes; sudo rm -rfv ~/.Trash; sudo 
 alias hr='printf $(printf "\e[1m%%%ds\e[0m\n" $(tput cols)) | tr " " ='
 
 # Application shortcuts
-alias md='open $1 -a MacDown'
-alias vs='open $1 -a Visual\ Studio\ Code'
-alias st2='open $1 -a Sublime\ Text'
+alias vs='open -a "Visual Studio Code"'
+alias st2='open -a "Sublime Text"'
 
 # Custom git shortcuts
 alias g="git"
-alias gitrmerged='git branch --merged | grep -v "\*" | grep -v release | grep -v master | xargs -n 1 git branch -d'
 alias git-authors='git log --pretty=format:"%an <%ae>" "." | sort | uniq -c | sort -nr'
 alias git-branch-name='echo "$(git rev-parse --abbrev-ref HEAD)" | tr -d "\n" | tr -d " "'
-alias git-lastest-tag='git fetch --all --tags --quiet && git describe --tags "$(git rev-list --tags --max-count=1)"'
+alias git-latest-tag='git fetch --all --tags --quiet && git describe --tags "$(git rev-list --tags --max-count=1)"'
 alias git-delete-dangling-commits='git reflog expire --expire-unreachable=now --all && git gc --prune=now'
-alias git-churn="~/.dotfiles/bin/git-churn"
 
 # Python shortcuts
-alias delpyc="find . -name '*.pyc' -delete"  # delete all .pyc files
+alias delpyc="find . -name .git -prune -o \( -name __pycache__ -type d -o -name '*.pyc' \) -exec rm -rf {} +"  # delete all .pyc files and __pycache__ folders
 alias delds="find . -name .git -prune -o -name .DS_Store -exec rm -f {} +"  # delete all .DS_Store files
 
 # Kubernetes shortcuts
@@ -71,9 +67,6 @@ alias pumpitup="osascript -e 'set volume output volume 100'"
 
 # Weather visualization in your terminal
 alias weather='curl https://wttr.in'
-
-# Get macOS Software Updates, and update installed Ruby gems, Homebrew, npm, and their installed packages
-alias update='sudo softwareupdate -i -a; brew update; brew upgrade; brew cleanup; npm install npm -g; npm update -g; sudo gem update --system; sudo gem update; sudo gem cleanup'
 
 # [Unbabel] Login into ECR
 alias ecrlogin='aws ecr get-login-password --region us-east-1 | docker login -u AWS --password-stdin 506714715093.dkr.ecr.us-east-1.amazonaws.com'

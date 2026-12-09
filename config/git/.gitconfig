@@ -1,17 +1,27 @@
 [user]
 	name = andreffs18
 	email = andreffs18@gmail.com
-	signingkey = CF17BC95
+	signingkey = A5716E67AC9989BF0C4975061E284C971A33A33D
 [github]
 	user = andreffs18
+[init]
+	defaultBranch = master
 [push]
 	default = simple
+	autoSetupRemote = true
 [fetch]
 	prune = true
+[pull]
+	ff = only
+[rerere]
+	enabled = true
+[merge]
+	conflictstyle = zdiff3
 [core]
 	excludesfile = ~/.gitignore_global
 [diff]
 	tool = vimdiff
+	algorithm = histogram
 [difftool]
 	prompt = false
 [color]
@@ -35,8 +45,9 @@
 	newNormal = green bold
 	newHighlight = green bold 22
 [commit]
-	gpgsign = false # true
+	# Signing is off. To turn it on: set this to true (needs gpg-agent/pinentry working in every shell)
+	gpgsign = false
 [gpg]
-	program = /usr/local/bin/gpg
+	program = gpg
 [branch]
 	sort = -committerdate
