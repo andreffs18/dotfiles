@@ -47,4 +47,5 @@ These override default behavior!
 - Every item on the cmux todo list (`cmux todo ...`) has a matching entry in the project's `TODO.md` (repo root). `TODO.md` carries the extra context (branch, MR, notes, open questions) so work can resume after a session is closed.
 - **Mark items as we work:** `cmux todo start` when starting, `cmux todo check` when the work is done (MR opened/pushed). Checking moves the item to the bottom and shifts indexes: run `cmux todo list` right before each operation.
 - **At session start and before any todo operation:** read `TODO.md` and `cmux todo list`. If `TODO.md` differs (order, text or state), refresh the cmux panel from it with `cmux todo set` (JSON array of `{text, state, id}`; keep ids from `cmux todo list --json`), then apply my change and rewrite both. The line order in `TODO.md` is the priority order.
+- **Open the todo panel:** after creating or changing todo items, run `cmux todo open` so the panel is visible.
 - The user owns adding/removing items from `TODO.md` directly; don't add or remove unless asked. `TODO.md` stays untracked unless told otherwise!
