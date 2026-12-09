@@ -239,4 +239,13 @@ function netwatch() {
   gping -n 0.5 -b 300 -0 --color "yellow,cyan,magenta" router cloudflare google
 }
 
+# ccu: daily Claude Code cost graph in the terminal
+# Requires: npx (ccusage), uvx (termgraph)
+function ccu() {
+  npx -y ccusage@latest daily --json \
+    | python3 -c 'import json,sys
+for r in json.load(sys.stdin)["daily"]: print(r["period"], round(r["totalCost"], 2))' \
+    | uvx termgraph
+}
+
 log.success ".functions loaded with success!"
