@@ -73,4 +73,9 @@ alias ecrlogin='aws ecr get-login-password --region us-east-1 | docker login -u 
 
 alias c="claude"
 
+# Home servers
+alias mana="ssh mana@mana.server.home"
+alias mene="ssh mene@mene.server.home"
+alias mini="ssh mini@mini.server.home"
+
 log.success ".aliases loaded with success!"
