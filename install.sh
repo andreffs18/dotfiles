@@ -103,6 +103,10 @@ if prompt_user "Link topgrade config?"; then
     source $DIRECTORY/config/apps/topgrade.sh
 fi
 
+if prompt_user "Link cmux config?"; then
+    source $DIRECTORY/config/apps/cmux.sh
+fi
+
 if prompt_user "Configure Dock utilities?"; then
     source $DIRECTORY/config/apps/dockutil.sh
 fi
