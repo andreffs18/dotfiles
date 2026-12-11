@@ -112,8 +112,6 @@ export NVM_DIR="$HOME/.nvm"
 #################### Custom user settings ####################
 # Source My Secrets
 source ~/.secrets
-# Must come after ~/.secrets / the Unbabel configs, which define the POETRY_* variable it copies
-export GITLAB_USER_TOKEN=$POETRY_HTTP_BASIC_GITLAB_PASSWORD
 
 # Welcome message
 olhaaqui
