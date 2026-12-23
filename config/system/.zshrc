@@ -97,13 +97,13 @@ export PATH="$HOME/.rd/bin:$PATH"
 # Make sure my var run docker.sock is symlinked to /var/run/docker.sock
 # sudo ln -s -f $HOME/.rd/docker.sock /var/run/docker.sock
 
+# pyenv: shims on PATH are enough; skipping `pyenv init -` saves ~0.9s per shell.
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/shims:$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
 
+# nvm.sh is not sourced (it cost ~2.5s per shell); node comes straight from the default version.
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+export PATH="$NVM_DIR/versions/node/v22.14.0/bin:$PATH"
 
 # Suppress the "Last login:" line macOS prints on every new terminal session.
 # ~/.hushlogin just needs to exist — its presence is the signal to the OS to stay quiet.

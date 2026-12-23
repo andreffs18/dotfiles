@@ -42,3 +42,5 @@ Thumbs.db
 .vagrant/
 node_modules
 bower_components
+
+**/.claude/settings.local.json

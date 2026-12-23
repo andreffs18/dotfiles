@@ -77,5 +77,6 @@ alias c="claude"
 alias mana="ssh mana@mana.server.home"
 alias mene="ssh mene@mene.server.home"
 alias mini="ssh mini@mini.server.home"
+alias mono="ssh mono@mono.server.home"
 
 log.success ".aliases loaded with success!"
